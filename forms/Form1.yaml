@@ -1,0 +1,30 @@
+container:
+  type: HtmlTemplate
+  properties: {html: '@theme:dashboard.html'}
+components:
+- type: ColumnPanel
+  properties: {col_widths: '{}'}
+  name: content_panel
+  layout_properties: {slot: default}
+  components:
+  - type: ColumnPanel
+    properties: {col_widths: '{}'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'YBHXZB,NGGFED'}
+    components:
+    - type: GoogleMap
+      properties: {height: 352}
+      name: map_1
+      layout_properties: {grid_position: 'ESQYPF,BMPWWR'}
+    - type: form:FOKWWK77MH3NQR7W:Geolocator
+      properties: {}
+      name: geolocator_1
+      layout_properties: {grid_position: 'KHLAXZ,YZHTYU'}
+      event_bindings: {update_location: geolocator_1_update_location}
+- type: Label
+  properties: {role: null, width: default, align: left, border: '', foreground: '',
+    visible: true, text: 'Where Am I?', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+    underline: false, icon: ''}
+  name: label_1
+  layout_properties: {slot: title}

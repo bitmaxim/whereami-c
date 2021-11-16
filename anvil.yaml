@@ -1,0 +1,13 @@
+package_name: WhereAmI
+name: Clone of Where Am I?
+startup_form: Form1
+renamed: true
+runtime_options: {server_version: python2-sandbox}
+dependencies:
+- app_id: FOKWWK77MH3NQR7W
+  version: {dev: false}
+services:
+- source: /runtime/services/anvil/users.yml
+  client_config: {allow_signup: true, enable_automatically: true, use_email: true,
+    confirm_email: true, allow_remember_me: true, remember_me_days: 30, share_login_status: true}
+  server_config: {user_table: 176041}
