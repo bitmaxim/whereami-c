@@ -1,4 +1,21 @@
+dependencies:
+- app_id: FOKWWK77MH3NQR7W
+  version: {dev: false}
+services:
+- source: /runtime/services/anvil/users.yml
+  client_config: {allow_signup: true, enable_automatically: true, use_email: true,
+    confirm_email: true, allow_remember_me: true, remember_me_days: 30, share_login_status: true}
+  server_config: {user_table: 176041}
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {auto_create_missing_columns: false}
 package_name: WhereAmI
+name: Clone of Where Am I?
+runtime_options: {server_version: python2-sandbox, client_version: '2', version: 2,
+  server_spec: null}
+startup_form: Form1
+native_deps: {head_html: "\n<style>\n  .anvil-panel-section-container { padding: 0\
+    \ 15px; }\n</style>\n"}
 db_schema:
   users:
     title: Users
@@ -11,18 +28,4 @@ db_schema:
     - name: enabled
       admin_ui: {width: 100}
       type: bool
-name: Clone of Where Am I?
-startup_form: Form1
 renamed: true
-runtime_options: {server_version: python2-sandbox, client_version: '2'}
-dependencies:
-- app_id: FOKWWK77MH3NQR7W
-  version: {dev: false}
-services:
-- source: /runtime/services/anvil/users.yml
-  client_config: {allow_signup: true, enable_automatically: true, use_email: true,
-    confirm_email: true, allow_remember_me: true, remember_me_days: 30, share_login_status: true}
-  server_config: {user_table: 176041}
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {auto_create_missing_columns: false}
