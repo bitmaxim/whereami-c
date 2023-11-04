@@ -11,8 +11,7 @@ services:
   server_config: {auto_create_missing_columns: false}
 package_name: WhereAmI
 name: Clone of Where Am I?
-runtime_options: {server_version: python2-sandbox, client_version: '2', version: 2,
-  server_spec: null}
+runtime_options: {server_version: python2-full, client_version: '2', version: 2, server_spec: null}
 startup_form: Form1
 native_deps: {head_html: "\n<style>\n  .anvil-panel-section-container { padding: 0\
     \ 15px; }\n</style>\n"}
