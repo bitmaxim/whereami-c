@@ -1,30 +1,33 @@
-- name: Card-based layout with sidebar
-  description: A page with a card-based layout, and a sidebar menu for links
-  img: img/form-templates/dashboard.png
+- description: A page with a card-based layout, and a sidebar menu for links
   form:
     class_name: Form
-    container:
-      type: HtmlTemplate
-      properties: {html: '@theme:dashboard.html'}
+    code: "from anvil import *\n\nclass $NAME$($NAME$Template):\n\n  def __init__(self, **properties):\n    # You must call self.init_components() before doing anything else in this function\n    self.init_components(**properties)\n\n    # Any code you write here will run when the form opens.\n    \n"
     components:
-    - type: ColumnPanel
-      properties: {}
+    - layout_properties: {slot: default}
       name: content_panel
-      layout_properties: {slot: default}
-    code: "from anvil import *\n\nclass $NAME$($NAME$Template):\n\n  def __init__(self,\
-      \ **properties):\n    # You must call self.init_components() before doing anything\
-      \ else in this function\n    self.init_components(**properties)\n\n    # Any\
-      \ code you write here will run when the form opens.\n    \n"
-- name: Single-column layout
-  description: A page with a single-column layout and a large header
-  img: img/form-templates/material-single-column.png
+      properties: {}
+      type: ColumnPanel
+    container:
+      properties: {html: '@theme:dashboard.html'}
+      type: HtmlTemplate
+  img: img/form-templates/dashboard.png
+  name: Card-based layout with sidebar
+- description: A page with a single-column layout and a large header
   form:
     class_name: Form
-    container:
-      type: HtmlTemplate
-      properties: {html: '@theme:single-column.html'}
+    code: |
+      from anvil import *
+
+      class $NAME$($NAME$Template):
+
+        def __init__(self, **properties):
+          # You must call self.init_components() before doing anything else in this function
+          self.init_components(**properties)
+
+          # Any code you write here will run when the form opens.
     components: []
-    code: "from anvil import *\n\nclass $NAME$($NAME$Template):\n\n  def __init__(self,\
-      \ **properties):\n    # You must call self.init_components() before doing anything\
-      \ else in this function\n    self.init_components(**properties)\n\n    # Any\
-      \ code you write here will run when the form opens.\n"
+    container:
+      properties: {html: '@theme:single-column.html'}
+      type: HtmlTemplate
+  img: img/form-templates/material-single-column.png
+  name: Single-column layout
